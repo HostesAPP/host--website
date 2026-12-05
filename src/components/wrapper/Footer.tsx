@@ -23,8 +23,9 @@ const footerLinks = {
     { name: "About", href: "/about-us" },
     { name: "Careers", href: "/groups" },
     { name: "Contact", href: "/contact" },
-    { name: "Terms", href: "/term" },
+    { name: "Terms", href: "/terms" },
     { name: "Privacy", href: "/privacy" },
+    { name: "Safety Policy", href: "/safety-policy" },
     { name: "Escrow Policy", href: "/escrow" },
   ],
 };
