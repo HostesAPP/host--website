@@ -6,8 +6,72 @@ import Input from "@/components/Input";
 import Image from "next/image";
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function SignUp() {
+  const [formInputs, setFormInputs] = useState({
+    fullName: "",
+    email: "",
+  });
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormInputs((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    try {
+      setLoading(true);
+      const response = await fetch(`${apiUrl}/waitlist`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formInputs),
+      });
+      if (!response.ok) {
+        throw new Error(`Request Failed: ${response.status}`);
+      }
+      const data = await response.json();
+      setMessage({
+        type: "success",
+        text: data.message,
+      });
+      setFormInputs({
+        fullName: "",
+        email: "",
+      });
+    } catch (err) {
+      if (err instanceof Error) {
+        console.error("Error", err.message);
+        setMessage({
+          type: "error",
+          text: "An error occurred while submitting the form. Please try again.",
+        });
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!message) return;
+
+    const timer = setTimeout(() => {
+      setMessage(null);
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [message]);
   const router = useRouter();
   return (
     <>
@@ -32,11 +96,48 @@ export default function SignUp() {
             <p className="desc font-medium tetx-[16px] ">
               Don’t just show up. Get on the list.
             </p>
-            <div className="input-fields flex flex-col space-y-3 w-full md:w-fit">
-              <Input type="text" placeholder="Full Name" />
-              <Input type="email" placeholder="Type your email" />
-            </div>
-            <Button text="Join Now" className="bg-primary text-white w-49.25" />
+            {message && (
+              <div
+                role="status"
+                className={`mt-4 flex items-center gap-3 rounded-xl border px-4 py-3 text-sm shadow-sm ${
+                  message.type === "success"
+                    ? "border-green-200 bg-green-50 text-green-700"
+                    : "border-red-200 bg-red-50 text-red-700"
+                }`}
+              >
+                <span className="text-lg">
+                  {message.type === "success" ? "✓" : "!"}
+                </span>
+                <p>{message.text}</p>
+              </div>
+            )}
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-col items-center w-full md:w-fit"
+            >
+              <div className="input-fields flex flex-col space-y-3 w-full md:w-fit mb-5">
+                <Input
+                  type="text"
+                  placeholder="Full Name"
+                  name="fullName"
+                  value={formInputs.fullName}
+                  onChange={handleInputChange}
+                />
+                <Input
+                  type="email"
+                  placeholder="Email"
+                  name="email"
+                  value={formInputs.email}
+                  onChange={handleInputChange}
+                />
+              </div>
+              <Button
+                text={loading ? "Joining..." : "Join Now"}
+                type="submit"
+                className="bg-primary text-white w-49.25"
+                disabled={loading}
+              />
+            </form>
           </div>
         </div>
       </main>

@@ -4,40 +4,12 @@ import Button from "@/components/button";
 import Image from "next/image";
 import { BsPersonCheck } from "react-icons/bs";
 import { MdShield, MdGroups2 } from "react-icons/md";
-import GridBackground from "@/components/GridBackground";
 import { useRouter } from "next/navigation";
 import ScrollText from "@/components/ScrollText";
 import { CSSProperties, useEffect, useState } from "react";
 import { motion, type Variants } from "framer-motion";
 import CarouselBackground from "@/components/CarouselBackground";
 import TestimonyCarousel from "@/components/TestimonyCarousel";
-
-const CarouselItems = [
-  {
-    bgImg: "",
-    stats: [
-      { num: 0, desc: "" },
-      { num: 0, desc: "" },
-      { num: 0, desc: "" },
-    ],
-  },
-  {
-    bgImg: "",
-    stats: [
-      { num: 0, desc: "" },
-      { num: 0, desc: "" },
-      { num: 0, desc: "" },
-    ],
-  },
-  {
-    bgImg: "",
-    stats: [
-      { num: 0, desc: "" },
-      { num: 0, desc: "" },
-      { num: 0, desc: "" },
-    ],
-  },
-];
 
 const Offerings = [
   {
@@ -80,14 +52,14 @@ const text =
 const sectionVariants: Variants = {
   hidden: {
     opacity: 0,
-    y: 28,
+    y: 56,
   },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 1.05,
-      ease: [0.22, 1, 0.36, 1],
+      duration: 0.72,
+      ease: [0.16, 1, 0.3, 1],
     },
   },
 };
@@ -95,15 +67,15 @@ const sectionVariants: Variants = {
 const cardVariants: Variants = {
   hidden: {
     opacity: 0,
-    y: 18,
+    y: 32,
   },
   visible: (index: number) => ({
     opacity: 1,
     y: 0,
     transition: {
-      delay: index * 0.12,
-      duration: 0.9,
-      ease: [0.22, 1, 0.36, 1],
+      delay: index * 0.1,
+      duration: 0.56,
+      ease: [0.16, 1, 0.3, 1],
     },
   }),
 };
@@ -130,8 +102,6 @@ export default function Home() {
   }, []);
   return (
     <div className="relative">
-      {/* <GridBackground className="absolute left-0 -top-30 md:-top-34 -z-10 h-screen w-full" /> */}
-
       <CarouselBackground images={images} speed={36}>
         <section>
           <div className="hero-container relative left-1/2 flex min-h-[calc(100vh-7.5rem)] w-screen -translate-x-1/2 flex-col items-center justify-start overflow-hidden pt-12 md:min-h-[calc(100vh-8.5rem)] md:pt-[clamp(4.25rem,8vh,6.5rem)]">
@@ -187,32 +157,6 @@ export default function Home() {
                   className="h-auto w-full md:hidden"
                 />
               </div>
-              {/* <div className="images w-full">
-                <div className="mobile-image md:hidden mt-10 mb-3 relative h-95 w-screen left-1/2 -translate-x-1/2">
-                  <Image
-                    src={"/images/fathia-2.png"}
-                    fill
-                    // sizes="100vw"
-                    // sizes="(max-width: 768px) calc(100vw - 3rem)"
-                    quality={100}
-                    priority
-                    alt="Hosté Worker"
-                    className="object-cover"
-                  />
-                </div>
-              </div> */}
-              {/* <div className="home-rise-center home-delay-4 user-stats absolute bottom-2 left-1/2 z-20 flex max-w-[calc(100%-2rem)] items-center gap-2 md:gap-5">
-                <Image
-                  src={"/images/group-image.png"}
-                  alt="user images"
-                  height={35}
-                  width={92}
-                  className="h-auto w-20.5 shrink-0 md:w-23"
-                />
-                <p className="whitespace-nowrap font-semibold text-[7px] leading-6.5 min-[360px]:text-[8px] md:text-[14px]">
-                  10,000+ Active Hostés working across Nigeria
-                </p>
-              </div> */}
             </div>
           </div>
         </section>
