@@ -3,7 +3,6 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import { Hanken_Grotesk, Montserrat } from "next/font/google";
 import type { ReactNode } from "react";
 import ThemeProvider from "@/components/ThemeProvider";
-import ChristmasEffects from "@/components/seasonal-effect/ChristmasEffect";
 import { absoluteUrl, createSeoMetadata, siteConfig } from "@/lib/seo";
 import "./globals.css";
 
@@ -93,7 +92,6 @@ export default function RootLayout({
     >
       <GoogleTagManager gtmId="GTM-NFL5DVCS" />
       <body className="min-h-full flex flex-col">
-        <ChristmasEffects enabled={true} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

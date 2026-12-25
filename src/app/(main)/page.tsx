@@ -10,6 +10,9 @@ import { CSSProperties, useEffect, useState } from "react";
 import { motion, type Variants } from "framer-motion";
 import CarouselBackground from "@/components/CarouselBackground";
 import TestimonyCarousel from "@/components/TestimonyCarousel";
+import ChristmasDecor, {
+  WithSantaHat,
+} from "@/components/seasonal-effect/ChristmasDecor";
 
 const Offerings = [
   {
@@ -109,10 +112,11 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
   return (
-    <div className="relative">
+    <div className="relative isolate">
       <CarouselBackground images={christmasImages} speed={36}>
         <section>
           <div className="hero-container relative left-1/2 flex min-h-[calc(100vh-7.5rem)] w-screen -translate-x-1/2 flex-col items-center justify-start overflow-hidden pt-12 md:min-h-[calc(100vh-8.5rem)] md:pt-[clamp(4.25rem,8vh,6.5rem)]">
+            <ChristmasDecor force />
             <div className="hero-content flex flex-col w-full max-w-full items-center justify-center px-6">
               <p className="home-rise relative z-20 text-[24px] md:text-[52px] font-semibold leading-6.5 tracking-normal mb-10 text-center">
                 Book a{" "}
@@ -141,17 +145,19 @@ export default function Home() {
                 />
               </div>
               <div className="hero-foreground-image md:block hidden">
-                <Image
-                  src="/images/carolina.png"
-                  alt="Hosté worker"
-                  width={3150}
-                  height={5604}
-                  quality={100}
-                  priority
-                  draggable={false}
-                  sizes="(min-width: 1280px) 320px, (min-width: 768px) 20vw, 1px"
-                  className="h-auto w-full select-none"
-                />
+                <WithSantaHat width={100} top="-1%" left="36%">
+                  <Image
+                    src="/images/carolina.png"
+                    alt="Hosté worker"
+                    width={3150}
+                    height={5604}
+                    quality={100}
+                    priority
+                    draggable={false}
+                    sizes="(min-width: 1280px) 320px, (min-width: 768px) 20vw, 1px"
+                    className="h-auto w-full select-none"
+                  />
+                </WithSantaHat>
               </div>
               <div className="mobile-image">
                 <Image

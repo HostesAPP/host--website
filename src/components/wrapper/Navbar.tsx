@@ -7,6 +7,7 @@ import { useState } from "react";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { IoCloseSharp } from "react-icons/io5";
+import { WithSantaHat } from "../seasonal-effect/ChristmasDecor";
 
 const navlinks = [
   { id: 1, name: "Find Staff", href: "/find-staff" },
@@ -33,17 +34,19 @@ export default function Navbar() {
           </div>
 
           <div className="image-container py-4 pr-6 md:pl-6 ml-auto">
-            <Link
-              href="/"
-              className="relative md:block md:h-6.75 md:w-25.25 h-5 w-18.25 flex items-center justify-center mb-2"
-            >
-              <Image
-                src="/images/logo.png"
-                fill
-                alt="Logo Image"
-                className="object-cover"
-              />
-            </Link>
+            <WithSantaHat>
+              <Link
+                href="/"
+                className="relative md:block md:h-6.75 md:w-25.25 h-5 w-18.25 flex items-center justify-center mb-2"
+              >
+                <Image
+                  src="/images/logo.png"
+                  fill
+                  alt="Logo Image"
+                  className="object-cover"
+                />
+              </Link>
+            </WithSantaHat>
           </div>
 
           <div
