@@ -91,7 +91,7 @@ const images = [
 const christmasImages = [
   "/christmas-images/xmas-1.jpg",
   "/christmas-images/xmas-2.jpg",
-  "/christmas-images/xmas-3.jpg",
+  "/christmas-images/xmas-bg.png",
   "/christmas-images/xmas-6.jpg",
   "/christmas-images/xmas-7.jpg",
 ];

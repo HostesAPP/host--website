@@ -8,36 +8,56 @@ interface ChristmasEffectsProps {
   enabled?: boolean;
 }
 
-const LIGHT_COUNT = 20;
 const SVG_WIDTH = 1440;
-const SPACING = SVG_WIDTH / (LIGHT_COUNT - 1);
-
-const wirePath = Array.from({ length: LIGHT_COUNT - 1 }, (_, index) => {
-  const middleX = index * SPACING + SPACING / 2;
-  const endX = (index + 1) * SPACING;
-
-  return `Q ${middleX} 30 ${endX} 8`;
-}).join(" ");
 
 export default function ChristmasEffects({
   enabled = true,
 }: ChristmasEffectsProps) {
-  // Hooks must be inside the component
   const [snowflakeImages, setSnowflakeImages] = useState<HTMLImageElement[]>(
     [],
   );
   const [currentTheme, setCurrentTheme] = useState("light");
+  const [lightCount, setLightCount] = useState(20);
 
+  // Adjust the number of lights based on screen width
   useEffect(() => {
-    const getCurrentTheme = () =>
-      document.documentElement.getAttribute("data-theme") || "light";
+    const updateLightCount = () => {
+      const width = window.innerWidth;
+
+      if (width <= 480) {
+        setLightCount(8);
+      } else if (width <= 768) {
+        setLightCount(12);
+      } else {
+        setLightCount(20);
+      }
+    };
+
+    updateLightCount();
+
+    window.addEventListener("resize", updateLightCount);
+
+    return () => window.removeEventListener("resize", updateLightCount);
+  }, []);
+
+  // Load snowflakes using the current theme colour
+  useEffect(() => {
+    const getCurrentTheme = () => {
+      const theme = document.documentElement.getAttribute("data-theme");
+
+      if (theme) return theme;
+
+      return window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    };
 
     setCurrentTheme(getCurrentTheme());
+
     let objectUrls: string[] = [];
 
     const loadSnowflakeImages = async () => {
       try {
-        // Let the browser resolve the actual theme colour
         const themeElement = document.createElement("div");
 
         themeElement.style.color = "var(--foreground)";
@@ -81,14 +101,6 @@ export default function ChristmasEffects({
           }),
         );
 
-        // setSnowflakeImages((previousImages) => {
-        //   console.log(
-        //     "Previous and new images are the same:",
-        //     previousImages.map((image, index) => image === images[index]),
-        //   );
-
-        //   return images;
-        // });
         setSnowflakeImages(images);
       } catch (error) {
         console.error("Failed to load snowflakes:", error);
@@ -97,10 +109,7 @@ export default function ChristmasEffects({
 
     // Watch for manual theme changes
     const observer = new MutationObserver(() => {
-      setCurrentTheme(
-        document.documentElement.getAttribute("data-theme") || "light",
-      );
-
+      setCurrentTheme(getCurrentTheme());
       loadSnowflakeImages();
     });
 
@@ -114,11 +123,15 @@ export default function ChristmasEffects({
 
     const handleSystemThemeChange = () => {
       if (!document.documentElement.hasAttribute("data-theme")) {
+        setCurrentTheme(getCurrentTheme());
         loadSnowflakeImages();
       }
     };
 
     systemTheme.addEventListener("change", handleSystemThemeChange);
+
+    // Load snowflakes on initial mount
+    loadSnowflakeImages();
 
     return () => {
       observer.disconnect();
@@ -126,6 +139,16 @@ export default function ChristmasEffects({
       objectUrls.forEach((url) => URL.revokeObjectURL(url));
     };
   }, []);
+
+  // Calculate light positions dynamically
+  const spacing = SVG_WIDTH / (lightCount - 1);
+
+  const wirePath = Array.from({ length: lightCount - 1 }, (_, index) => {
+    const middleX = index * spacing + spacing / 2;
+    const endX = (index + 1) * spacing;
+
+    return `Q ${middleX} 30 ${endX} 8`;
+  }).join(" ");
 
   if (!enabled) return null;
 
@@ -153,7 +176,10 @@ export default function ChristmasEffects({
       )}
 
       {/* Christmas lights */}
+
+      {/* Christmas lights */}
       <div className="christmas-lights" aria-hidden="true">
+        {/* Wire layer */}
         <svg
           viewBox="0 0 1440 65"
           preserveAspectRatio="none"
@@ -169,6 +195,7 @@ export default function ChristmasEffects({
           {[0, 1].map((side) => (
             <g
               key={side}
+              className="christmas-tree"
               transform={
                 side === 0
                   ? "translate(0, 7)"
@@ -196,9 +223,16 @@ export default function ChristmasEffects({
               <circle cx="25" cy="18" r="2" fill="#FFD166" />
             </g>
           ))}
+        </svg>
 
-          {Array.from({ length: LIGHT_COUNT }).map((_, index) => {
-            const x = index * SPACING;
+        {/* Bulb layer */}
+        <svg
+          viewBox={`0 0 ${SVG_WIDTH} 65`}
+          preserveAspectRatio="none"
+          className="christmas-bulbs"
+        >
+          {Array.from({ length: lightCount }).map((_, index) => {
+            const x = index * spacing;
 
             return (
               <g key={index}>
@@ -213,11 +247,11 @@ export default function ChristmasEffects({
 
                 <path
                   d={`
-                    M ${x - 4} 12
-                    Q ${x - 5} 19 ${x} 24
-                    Q ${x + 5} 19 ${x + 4} 12
-                    Z
-                  `}
+              M ${x - 4} 12
+              Q ${x - 5} 14 ${x} 19
+              Q ${x + 5} 14 ${x + 4} 12
+              Z
+            `}
                   className={`bulb bulb-${index % 3}`}
                   style={{
                     animationDelay: `${index * 0.17}s`,
