@@ -160,16 +160,18 @@ export default function Home() {
                 </WithSantaHat>
               </div>
               <div className="mobile-image">
-                <Image
-                  src="/images/carolina.png"
-                  alt="Hoste Worker"
-                  width={288}
-                  height={422}
-                  quality={100}
-                  priority
-                  sizes="(max-width: 767px) 92vw, 1px"
-                  className="h-auto w-full md:hidden"
-                />
+                <WithSantaHat width={100} top="-1%" left="38%">
+                  <Image
+                    src="/images/carolina.png"
+                    alt="Hoste Worker"
+                    width={288}
+                    height={422}
+                    quality={100}
+                    priority
+                    sizes="(max-width: 767px) 92vw, 1px"
+                    className="h-auto w-full md:hidden"
+                  />
+                </WithSantaHat>
               </div>
             </div>
           </div>
