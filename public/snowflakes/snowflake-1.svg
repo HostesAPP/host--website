@@ -1,0 +1,28 @@
+
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g
+    fill="currentColor"
+    stroke="currentColor"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M50 5 V95 M11 27 L89 73 M11 73 L89 27" />
+
+    <path d="
+      M50 5 L42 14 M50 5 L58 14
+      M50 95 L42 86 M50 95 L58 86
+
+      M11 27 L24 28 M11 27 L17 39
+      M89 73 L76 72 M89 73 L83 61
+
+      M11 73 L24 72 M11 73 L17 61
+      M89 27 L76 28 M89 27 L83 39
+
+      M50 30 L42 38 M50 30 L58 38
+      M50 70 L42 62 M50 70 L58 62
+    " />
+  </g>
+</svg>

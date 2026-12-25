@@ -88,6 +88,14 @@ const images = [
   "/images/carousel-5.png",
 ];
 
+const christmasImages = [
+  "/christmas-images/xmas-1.jpg",
+  "/christmas-images/xmas-2.jpg",
+  "/christmas-images/xmas-3.jpg",
+  "/christmas-images/xmas-6.jpg",
+  "/christmas-images/xmas-7.jpg",
+];
+
 export default function Home() {
   const router = useRouter();
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -102,7 +110,7 @@ export default function Home() {
   }, []);
   return (
     <div className="relative">
-      <CarouselBackground images={images} speed={36}>
+      <CarouselBackground images={christmasImages} speed={36}>
         <section>
           <div className="hero-container relative left-1/2 flex min-h-[calc(100vh-7.5rem)] w-screen -translate-x-1/2 flex-col items-center justify-start overflow-hidden pt-12 md:min-h-[calc(100vh-8.5rem)] md:pt-[clamp(4.25rem,8vh,6.5rem)]">
             <div className="hero-content flex flex-col w-full max-w-full items-center justify-center px-6">
